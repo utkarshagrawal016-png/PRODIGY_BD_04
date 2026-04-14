@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Redis Caching Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>⚡ Redis Caching Dashboard</h1>
+        <p class="subtitle">Optimize API Performance with Redis</p>
+
+        <div class="top-grid">
+
+            <div class="card">
+                <h2>Add User</h2>
+
+                <input type="text" id="name" placeholder="Enter Name">
+                <input type="email" id="email" placeholder="Enter Email">
+
+                <button onclick="addUser()">➕ Add User</button>
+            </div>
+
+            <div class="card stats-card">
+                <h2>Performance Stats</h2>
+
+                <p><strong>Source:</strong> <span id="source">-</span></p>
+                <p><strong>Response Time:</strong> <span id="time">-</span></p>
+                <p><strong>Cache Status:</strong> <span id="status">Waiting...</span></p>
+                <p><strong>Cache Hits:</strong> <span id="cacheHits">0</span></p>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button onclick="fetchUsers()">📥 Fetch Users</button>
+            <button onclick="clearCache()">🗑 Clear Cache</button>
+        </div>
+
+        <div class="table-card">
+            <h2>Users List</h2>
+            <input type="text" id="searchInput" placeholder="🔍 Search users by name..." onkeyup="searchUsers()">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
